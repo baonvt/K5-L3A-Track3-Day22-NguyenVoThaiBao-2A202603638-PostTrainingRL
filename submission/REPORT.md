@@ -2,7 +2,9 @@
 
 ## 1. Môi trường
 
-Fork: https://github.com/baonvt/K5-L3A-Track3-Day22-NguyenVoThaiBao-2A202603638-PostTrainingRL. Commit mã được kiểm: `23d3b6b241cb7e966cc43f77207b964147aa5dd6`, kèm các thay đổi local chưa commit. Python 3.12.10, pytest 8.4.2, PyYAML 6.0.3 (nguồn `results/preflight.json`). Chạy phần CPU, chưa có run GPU; TRL không được cài trong môi trường CPU. Provenance của calibration gốc trong `data/base_passrate.jsonl` ghi TRL 1.19.0; đó không phải phiên bản đo từ một run train của bài này.
+Fork: [repo nộp bài](https://github.com/baonvt/K5-L3A-Track3-Day22-NguyenVoThaiBao-2A202603638-PostTrainingRL). Commit mã được rà soát: `98b6e6fda0736a1f45838565902b85550da440f9`, gồm code CP1–CP5 và bonus S3, S4 đã commit. Python 3.12.10, pytest 8.4.2, PyYAML 6.0.3 (nguồn `results/preflight.json`). Chạy phần CPU, chưa có run GPU; TRL không được cài trong môi trường CPU. Provenance của calibration gốc trong `data/base_passrate.jsonl` ghi TRL 1.19.0; đó không phải phiên bản đo từ một run train của bài này.
+
+Kiểm lại ngày 08/12/2026 bằng `.venv/Scripts/python.exe -m pytest -q -rs tests student_tests submission`: 140 test đạt, 2 test bỏ qua (test tích hợp TRL và smoke trainer vì môi trường core chưa cài TRL/torch). `python run.py check CP5` và `python run.py submit-check --cpu-only` đều báo `SẴN SÀNG NỘP PHẦN CPU`. `python evaluate.py --out results/score_public.json` sinh lại điểm Auto công khai 67/81, trường `commit` là commit mã nêu trên và `rule_violations` rỗng. Bốn tiêu chí chưa đạt (R4.2, R5.3, R5.4, R6.1) cần bằng chứng GPU, tổng 14 điểm Auto. Đây là điểm tự chấm, chưa bao gồm Manual, bonus hoặc test ẩn.
 
 ## 2. Dữ liệu và calibration
 
@@ -15,6 +17,14 @@ Fork: https://github.com/baonvt/K5-L3A-Track3-Day22-NguyenVoThaiBao-2A202603638-
 ## 4. Đánh giá và quyết định
 
 **CHƯA ĐO:** không có kết quả dev hoặc held-out của ba checkpoint base, GRPO và DAPO. `ACCEPTANCE.yaml` giữ năm threshold là null. Chưa có protocol được khóa và chưa đủ căn cứ chọn model thay base. Không có CI hay lỗi theo ID từ completion thật để phân tích. CI phụ thuộc mẫu đánh giá và không đảm bảo bao phủ mọi họ bài thực tế; so sánh hai profile thay đổi nhiều yếu tố cùng lúc không xác định được tác động riêng của từng yếu tố.
+
+| Checkpoint | pass@1 | pass@4 | Greedy accuracy | Format rate | Truncation rate | Độ dài trung bình (token) |
+|---|---|---|---|---|---|---|
+| Base | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| GRPO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+| DAPO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO | CHƯA ĐO |
+
+Các ô trống số liệu trên cùng có lý do: chưa chạy sinh completion từ model trên GPU. Quyết định triển khai hiện tại: tiếp tục giữ base vì chưa có bằng chứng để nhận GRPO hoặc DAPO; không coi đây là kết quả áp dụng threshold trên held-out.
 
 ## 5. Reward hacking
 

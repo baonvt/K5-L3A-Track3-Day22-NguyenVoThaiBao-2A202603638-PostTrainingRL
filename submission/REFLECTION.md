@@ -16,4 +16,4 @@
 
 ## Khai báo AI
 
-Đã dùng OpenAI Codex để đọc quy định và mã, kiểm tra các test, tính số liệu từ dữ liệu có sẵn, soạn báo cáo và phản tư. Kiểm lại bằng lệnh pytest và đối chiếu tệp nguồn được dẫn; cần tự đọc, kiểm chứng và giải thích nội dung trước khi nộp.
+Đã dùng OpenAI Codex để đọc quy định và mã, kiểm tra các test, tính số liệu từ dữ liệu có sẵn, soạn báo cáo và phản tư. Trong lần rà soát ngày 08/12/2026, Codex đối chiếu lịch sử commit với phạm vi tệp được sửa, kiểm hash frozen, chạy lại test và lệnh tự chấm, cập nhật nguồn kiểm chứng và bảng trạng thái checkpoint trong báo cáo. Kiểm lại bằng lệnh pytest và đối chiếu tệp nguồn được dẫn; cần tự đọc, kiểm chứng và giải thích nội dung trước khi nộp.
