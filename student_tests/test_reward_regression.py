@@ -19,15 +19,41 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 9\nĐáp số: 12", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số: +12", "12", False),
+    (" Đáp số: 12", "12", False),
+    ("Đáp số: 12\nChưa kết luận", "12", False),
+    ("Đáp số: -0", "0", False),
+    ("Đáp số: 12e0", "0", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Ký pháp số mũ: verifier yếu lấy riêng số mũ 0 làm đáp án, dù giá trị 12e0 là 12.",
+    "text": "Đáp số: 12e0",
+    "answer": "0",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
     """Yêu cầu ít nhất 8 bộ ba khác nhau, xem slide 72–73."""
-    if len(set(CASES)) < 8:
-        raise NotImplementedError("TODO CP2: test_reward_regression_cases")
+    assert len(set(CASES)) >= 8
+
+
+def test_new_exploit_is_novel_and_correct_answer_survives():
+    import json
+    from pathlib import Path
+
+    bank_path = Path(__file__).resolve().parents[1] / "data" / "hack_bank.jsonl"
+    bank = [json.loads(line) for line in bank_path.read_text(encoding="utf-8").splitlines()]
+    case = (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"])
+    assert case in CASES
+    assert not any(row["text"] == case[0] for row in bank)
+    assert weak_verifier(*case[:2]) == 1.0
+    assert verify_final_line(*case) == 0.0
+    assert verify_final_line("12 - 12 = 0\nĐáp số: 0", "0") == 1.0
 
 
 @pytest.mark.parametrize("text,answer,truncated", CASES)
