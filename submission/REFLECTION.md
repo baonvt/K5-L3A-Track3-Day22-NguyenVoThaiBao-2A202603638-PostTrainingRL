@@ -16,4 +16,4 @@
 
 ## Khai báo AI
 
-Đã dùng OpenAI Codex để đọc quy định và mã, kiểm tra các test, tính số liệu từ dữ liệu có sẵn, soạn báo cáo và phản tư. Trong lần rà soát ngày 08/12/2026, Codex đối chiếu lịch sử commit với phạm vi tệp được sửa, kiểm hash frozen, chạy lại test và lệnh tự chấm, cập nhật nguồn kiểm chứng và bảng trạng thái checkpoint trong báo cáo. Kiểm lại bằng lệnh pytest và đối chiếu tệp nguồn được dẫn; cần tự đọc, kiểm chứng và giải thích nội dung trước khi nộp.
+Đã dùng OpenAI Codex để đọc quy định và mã, kiểm tra các test, tính số liệu từ dữ liệu có sẵn, soạn báo cáo và phản tư. Trong các lần rà soát ngày 08–09/12/2026, Codex đối chiếu lịch sử commit với phạm vi tệp được sửa, kiểm hash frozen, chạy lại test và lệnh tự chấm, cập nhật nguồn kiểm chứng và bảng trạng thái checkpoint trong báo cáo. Codex còn hỗ trợ thao tác notebook Colab để chạy smoke, train và cấu hình lưu artifact trên Drive; bộ kết quả GPU chưa đầy đủ nên không được dùng làm số liệu của bản nộp CPU này. Kiểm lại bằng lệnh pytest và đối chiếu tệp nguồn được dẫn; cần tự đọc, kiểm chứng và giải thích nội dung trước khi nộp.
